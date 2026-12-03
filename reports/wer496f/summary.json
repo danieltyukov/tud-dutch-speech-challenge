@@ -1,0 +1,59 @@
+{
+ "reference": {
+  "wer": 0.0656,
+  "cer": 0.0128
+ },
+ "nl_NL-r496-3h-v2-pad-plain-epoch_8279_val_mos_3.7325-medium": {
+  "wer": 0.1161,
+  "cer": 0.03
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium": {
+  "wer": 0.0964,
+  "cer": 0.0248
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_5779_val_mos_3.4729-medium": {
+  "wer": 0.1145,
+  "cer": 0.0319
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_6099-medium": {
+  "wer": 0.113,
+  "cer": 0.0272
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_6179_val_mos_3.5508-medium": {
+  "wer": 0.1066,
+  "cer": 0.0268
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium": {
+  "wer": 0.1122,
+  "cer": 0.0262
+ },
+ "nl_NL-s496-base-plain-epoch_7939_val_mos_3.0843-medium": {
+  "wer": 0.0979,
+  "cer": 0.0285
+ },
+ "nl_NL-s496-base-plain-last-medium": {
+  "wer": 0.1058,
+  "cer": 0.0271
+ },
+ "nl_NL-rm4-v2-pad-warm-last-medium": {
+  "wer": 0.1106,
+  "cer": 0.0297
+ },
+ "nl_NL-rm4-496-pad-plain-epoch_1779_val_mos_3.5289-medium": {
+  "wer": 0.1161,
+  "cer": 0.03
+ },
+ "nl_NL-rm4-496-pad-plain-last-medium": {
+  "wer": 0.1137,
+  "cer": 0.03
+ },
+ "nl_NL-cml496-medium": {
+  "wer": 0.0924,
+  "cer": 0.0233
+ },
+ "_meta": {
+  "n": 100,
+  "source": "data/eval/spk496-test",
+  "whisper": "large-v3-turbo"
+ }
+}

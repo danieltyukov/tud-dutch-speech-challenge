@@ -1,0 +1,55 @@
+{
+ "reference (human, CML-TTS test)": {
+  "mean": 3.28,
+  "std": 0.317,
+  "n": 100
+ },
+ "nl_NL-r496-3h-v2-pad-plain-epoch_8279_val_mos_3.7325-medium": {
+  "mean": 3.568,
+  "std": 0.208,
+  "n": 40,
+  "cml_mean": 3.534,
+  "cml_std": 0.298,
+  "cml_n": 100
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium": {
+  "mean": 3.437,
+  "std": 0.239,
+  "n": 40,
+  "cml_mean": 3.536,
+  "cml_std": 0.245,
+  "cml_n": 100
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_5779_val_mos_3.4729-medium": {
+  "mean": 3.378,
+  "std": 0.273,
+  "n": 40,
+  "cml_mean": 3.448,
+  "cml_std": 0.295,
+  "cml_n": 100
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_6099-medium": {
+  "mean": 3.459,
+  "std": 0.264,
+  "n": 40,
+  "cml_mean": 3.451,
+  "cml_std": 0.318,
+  "cml_n": 100
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_6179_val_mos_3.5508-medium": {
+  "mean": 3.5,
+  "std": 0.245,
+  "n": 40,
+  "cml_mean": 3.486,
+  "cml_std": 0.266,
+  "cml_n": 100
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium": {
+  "mean": 3.503,
+  "std": 0.294,
+  "n": 40,
+  "cml_mean": 3.506,
+  "cml_std": 0.309,
+  "cml_n": 100
+ }
+}

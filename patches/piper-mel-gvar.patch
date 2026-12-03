@@ -1,0 +1,97 @@
+diff --git a/src/piper/train/vits/lightning.py b/src/piper/train/vits/lightning.py
+index dad0dce..73fef85 100644
+--- a/src/piper/train/vits/lightning.py
++++ b/src/piper/train/vits/lightning.py
+@@ -14,6 +14,7 @@ from torch.nn import functional as F
+ from .commons import slice_segments
+ from .dataset import Batch
+ from .losses import discriminator_loss, feature_loss, generator_loss, kl_loss
++from .mel_gvar import mel_gvar_loss
+ from .mel_processing import mel_spectrogram_torch, spec_to_mel_torch
+ from .models import (
+     MultiPeriodDiscriminator,
+@@ -80,6 +81,11 @@ class VitsModel(L.LightningModule):
+         warmup_epochs: int = 0,
+         c_mel: int = 45,
+         c_kl: float = 1.0,
++        # Mel-GVar (GrainSpeech, arXiv 2609.18856): match the local variance of the
++        # Mel gradients along time and frequency, against over-smoothing. The weight
++        # is relative to the Mel L1 term (the paper uses 0.5); 0 turns it off and
++        # leaves the loss exactly as before.
++        c_mel_gvar: float = 0.0,
+         grad_clip: Optional[float] = None,
+         vocoder_warmstart_ckpt: Optional[str] = None,
+         # Full non-strict warmstart: copy every matching-shape parameter from an
+@@ -260,6 +266,12 @@ class VitsModel(L.LightningModule):
+ 
+             loss_dur = torch.sum(l_length.float())
+             loss_mel = mel_l1 * self.hparams.c_mel
++            mel_gvar = y.new_zeros(())
++            if self.hparams.c_mel_gvar > 0:
++                mel_gvar = mel_gvar_loss(y_hat_mel, y_mel)
++                loss_mel = loss_mel + (
++                    mel_gvar * self.hparams.c_mel_gvar * self.hparams.c_mel
++                )
+             loss_kl = kl * self.hparams.c_kl
+ 
+             loss_fm = feature_loss(fmap_r, fmap_g)
+@@ -303,6 +315,8 @@ class VitsModel(L.LightningModule):
+             "gen": loss_gen.detach(),
+             "disc": loss_disc.detach(),
+         }
++        if self.hparams.c_mel_gvar > 0:
++            metrics["mel_gvar"] = mel_gvar.detach()
+         if self.model_mrd is not None:
+             metrics["mrd_gen"] = loss_mrd_gen.detach()
+             metrics["mrd_fm"] = loss_mrd_fm.detach()
+diff --git a/src/piper/train/vits/mel_gvar.py b/src/piper/train/vits/mel_gvar.py
+new file mode 100644
+index 0000000..7b82c32
+--- /dev/null
++++ b/src/piper/train/vits/mel_gvar.py
+@@ -0,0 +1,45 @@
++"""Mel gradient-variance loss (Mel-GVar).
++
++From Liang and Gao, "GrainSpeech: Less Context, More Detail for Compact Speech
++Synthesis", arXiv 2609.18856, Sec. 2.3 and Eq. 2, reimplemented after the public
++Apache-2.0 code (github.com/lab-emi/GrainSpeech, grainspeech/model_l1_ssim_gvar.py).
++
++For each axis d (time, Mel frequency), G_d is the first difference of the log-Mel
++spectrogram along d and S_d = log(LVar(G_d) + eps), with LVar the population variance
++over 11 x 5 time-by-frequency windows at stride 1. The loss is the mean absolute
++difference between S_d of the generated and S_d of the reference spectrogram, averaged
++over the two axes. The reference statistics carry no gradient.
++
++Piper computes its Mel loss on fixed-length slices that hold no padding, so the
++valid-position mask of the original is not needed; window positions that reach over the
++edge average over the elements that exist.
++"""
++
++import torch
++import torch.nn.functional as F
++
++
++def _local_variance(x: torch.Tensor, kernel: tuple[int, int], eps: float) -> torch.Tensor:
++    pad = (kernel[0] // 2, kernel[1] // 2)
++    mean = F.avg_pool2d(x, kernel, stride=1, padding=pad, count_include_pad=False)
++    mean_sq = F.avg_pool2d(
++        x * x, kernel, stride=1, padding=pad, count_include_pad=False
++    )
++    return (mean_sq - mean * mean).clamp_min(eps)
++
++
++def mel_gvar_loss(
++    mel_hat: torch.Tensor,
++    mel: torch.Tensor,
++    kernel: tuple[int, int] = (11, 5),
++    eps: float = 1e-6,
++) -> torch.Tensor:
++    """Mel-GVar between two log-Mel spectrograms of shape (batch, mel bins, frames)."""
++    pred = mel_hat.transpose(1, 2).unsqueeze(1)  # (batch, 1, frames, mel bins)
++    target = mel.transpose(1, 2).unsqueeze(1)
++    losses = []
++    for dim in (2, 3):  # time, then Mel frequency
++        s_pred = torch.log(_local_variance(pred.diff(dim=dim), kernel, eps) + eps)
++        s_target = torch.log(_local_variance(target.diff(dim=dim), kernel, eps) + eps)
++        losses.append(F.l1_loss(s_pred, s_target.detach()))
++    return torch.stack(losses).mean()

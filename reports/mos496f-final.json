@@ -1,0 +1,10 @@
+{
+ "nl_NL-cml496-medium": {
+  "mean": 3.556,
+  "std": 0.241,
+  "n": 40,
+  "cml_mean": 3.592,
+  "cml_std": 0.272,
+  "cml_n": 100
+ }
+}

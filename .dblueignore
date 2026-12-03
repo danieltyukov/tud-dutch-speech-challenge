@@ -1,0 +1,17 @@
+.venv/
+cache/
+runs/
+lightning_logs/
+data/cml-tts-nl/
+data/piper/
+voices/*.onnx
+checkpoints/**/*.ckpt
+reports/**/*.wav
+papers/*.pdf
+third_party/piper1-gpl/build/
+third_party/piper1-gpl/_skbuild/
+data/curation/
+voices/
+reports/
+release/
+.venv-infer/

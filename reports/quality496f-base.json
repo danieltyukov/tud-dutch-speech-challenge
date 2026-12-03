@@ -1,0 +1,26 @@
+{
+ "reports/wer496f/nl_NL-s496-base-plain-epoch_7939_val_mos_3.0843-medium": {
+  "n": 100,
+  "dnsmos_p808": 3.478,
+  "dnsmos_sig": 3.51,
+  "dnsmos_bak": 3.674,
+  "dnsmos_ovrl": 3.054,
+  "nisqa_mos": 3.704,
+  "nisqa_noisiness": 1.572,
+  "nisqa_discontinuity": 4.501,
+  "nisqa_coloration": 4.287,
+  "nisqa_loudness": 3.838
+ },
+ "reports/wer496f/nl_NL-s496-base-plain-last-medium": {
+  "n": 100,
+  "dnsmos_p808": 3.44,
+  "dnsmos_sig": 3.521,
+  "dnsmos_bak": 3.678,
+  "dnsmos_ovrl": 3.066,
+  "nisqa_mos": 3.607,
+  "nisqa_noisiness": 1.537,
+  "nisqa_discontinuity": 4.498,
+  "nisqa_coloration": 4.3,
+  "nisqa_loudness": 3.884
+ }
+}

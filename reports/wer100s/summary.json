@@ -1,0 +1,44 @@
+{
+ "reference": {
+  "wer": 0.073,
+  "cer": 0.0262
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n0.667": {
+  "wer": 0.0952,
+  "cer": 0.0247
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n0.4": {
+  "wer": 0.09,
+  "cer": 0.0239
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n0.85": {
+  "wer": 0.0958,
+  "cer": 0.0256
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n1.0": {
+  "wer": 0.1063,
+  "cer": 0.0298
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.85-n0.667": {
+  "wer": 0.0952,
+  "cer": 0.0248
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.85-n0.85": {
+  "wer": 0.0906,
+  "cer": 0.0248
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.85-n0.85-w0.5": {
+  "wer": 0.1023,
+  "cer": 0.0293
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.75-n0.85": {
+  "wer": 0.1063,
+  "cer": 0.0295
+ },
+ "_meta": {
+  "n": 100,
+  "split": "test",
+  "seed": 0,
+  "whisper": "large-v3-turbo"
+ }
+}

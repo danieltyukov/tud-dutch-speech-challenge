@@ -1,0 +1,116 @@
+% One-page system report for the Dutch Speech Challenge 2027.
+% Build: (cd submission/report && pdflatex report.tex)
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.4cm,top=1.05cm,bottom=1.05cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{4pt}{0.5pt}
+\setlist{nosep,leftmargin=1.3em}
+\newcommand{\todo}[1]{[[#1]]}
+
+\begin{document}
+
+{\large\bfseries Piper-496-Restored: restored audio and corrected texts for CML-TTS speaker 496}\\[2pt]
+Daniel Tyukov, Delft University of Technology. Dutch Speech Challenge 2027, system report.
+
+\section{Approach}
+The evaluated voice is one LibriVox reader with 9.4 hours of noisy recordings whose texts
+often do not match the audio. I left Piper's medium model and its fine-tuning recipe as
+they are and worked on what the model is trained on. The entry is a single-speaker voice
+of speaker 496, fine-tuned from the public \texttt{nl\_NL-pim} medium checkpoint on
+3.0 hours of her recordings. No other data was used.
+
+\section{Data preparation}
+\begin{enumerate}
+\item \textbf{Restoration.} Her noise floor lies 25 dB below the speech; for the readers
+  with the most hours in the corpus it is 48 dB. Every clip was restored with Sidon v0.1, a
+  public pretrained restoration model, which brings her floor to 48 dB.
+\item \textbf{Text repair.} Her corpus texts often start or end a few words away from the
+  cut in the audio: the similarity score of the corpus accepts 4.4 of 9.4 hours at 0.9.
+  The book text was aligned word by word with a Whisper transcript, heard words that were
+  missing were added, unread words were removed, and the book's spelling was kept. A
+  wav2vec 2.0 recogniser without a language model had to agree, also on the first and last
+  sounds of the clip. 6.8 hours pass.
+\item \textbf{Spelling.} A few rules modernise forms that the phonemiser would read
+  differently from the reader (\emph{menschen} to \emph{mensen}). A rule is kept only if a
+  recogniser without a language model hears the modern form, because Whisper modernises
+  words whatever was said.
+\item \textbf{Selection.} Clips below a predicted naturalness (UTMOS) of 2.8 were dropped,
+  100 clips were held out for testing, and the best 3.0 hours (1,151 clips) were kept.
+\item \textbf{Padding.} Half of her clips begin within 30 ms of the first sound. Voices
+  trained on such clips dropped the first word of a sentence, so every training clip got
+  0.3 s of silence at both ends.
+\end{enumerate}
+
+\section{Training and inference}
+Piper's documented fine-tune, resumed from the checkpoint with batch size 32, for
+4,433 epochs (160,000 steps) in 22.6 hours on one NVIDIA A100. Inference is stock
+Piper 1.8.0 on a CPU, 12 times faster than real time on one core. The voice's
+configuration stores a noise scale of 0.4 instead of Piper's 0.667, which improved
+predicted naturalness and word error rate at a small cost in pitch movement. Speaking
+faster or slower than Piper's default rate improved nothing.
+
+\section{Results}
+Automatic measures on 100 held-out sentences of her reading and on 200 sentences from
+other books of the CML-TTS test split: word error rate of Whisper large-v3-turbo (WER),
+phoneme error rate of a wav2vec 2.0 recogniser without a language model (PER), UTMOS and
+NISQA. The baseline is the same fine-tune for the same time on her original clips (the 4.2
+hours with a corpus similarity of 0.9 or more) with the corpus texts.
+
+\begin{center}\small\vspace{-3pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Her held-out sentences} & \multicolumn{4}{c}{Other books} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & WER & PER & UTMOS & NISQA & WER & PER & UTMOS & NISQA \\
+\midrule
+Her recordings, restored & 0.066 & 0.067 & 3.28 & 4.62 & & & & \\
+Baseline: unmodified recipe, original clips & 0.106 & 0.090 & 3.10 & 3.61 & 0.105 & 0.082 & 3.04 & 3.62 \\
+This entry, Piper's default settings & 0.096 & 0.062 & 3.54 & 4.20 & 0.101 & 0.056 & 3.44 & 4.30 \\
+This entry as delivered (noise scale 0.4) & 0.092 & 0.059 & 3.59 & 4.19 & 0.093 & 0.052 & 3.53 & 4.28 \\
+\bottomrule
+\end{tabular}
+\end{center}\vspace{-3pt}
+The data work raises predicted naturalness and audio quality by 0.4 to 0.7 points and
+removes a third of the phoneme errors. WER moves little, because Whisper also understands
+the noisy baseline voice.
+
+\section{What did not help}
+For speaker 496, each against the entry: all 5.2 hours of her usable clips instead of the
+best 3 at the same number of steps (WER 0.112 against 0.096); one model of four readers
+(fewer phoneme errors on other books, 0.044 against 0.056, but lower predicted
+naturalness, 3.36 against 3.44); that model trained further on her alone (the phoneme
+advantage is lost); starting from another
+restored female voice instead of the public checkpoint. On other readers, earlier: Piper's
+larger decoder, an extra multi-resolution discriminator, and a loss on the variance of
+the mel spectrogram.
+
+\section{Limitations}
+The voice takes about 13 percent less time over a sentence than she does and moves its
+pitch about 60 percent as far.
+It was trained on 3 hours of nineteenth-century prose, so foreign
+names and rare words can be mispronounced, and espeak-ng's errors carry over. The texts
+were checked by recognisers, not by a person.
+
+\section{Resources}
+About 500 GPU-hours in 40 jobs (NVIDIA A100 on DelftBlue, RTX A6000 on a group server),
+most of them on three other readers before the rule on speaker 496; the entry itself took
+22.6. Computed on DelftBlue (Delft High Performance Computing Centre, 2024,
+\url{https://www.tudelft.nl/dhpc/ark:/44463/DelftBluePhase2}).\\
+Code: \url{https://github.com/danieltyukov/tud-dutch-speech-challenge}\\
+Voice: \url{https://huggingface.co/danieltyukov/piper-nl-cml496}\\
+Restored clips, corrected texts and the decision for every clip:
+\url{https://huggingface.co/datasets/danieltyukov/cml-tts-nl-496-restored}
+
+\end{document}

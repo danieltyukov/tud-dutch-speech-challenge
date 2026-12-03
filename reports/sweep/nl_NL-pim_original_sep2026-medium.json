@@ -1,0 +1,37 @@
+{
+ "voice": "nl_NL-pim_original_sep2026-medium",
+ "sentences": 40,
+ "wer_sentences": 40,
+ "rows": [
+  {
+   "length_scale": 1.0,
+   "noise_scale": 0.667,
+   "noise_w": 0.8,
+   "utmos": 3.641,
+   "utmos_std": 0.305,
+   "audio_s": 199.5,
+   "wer": 0.0859,
+   "cer": 0.0208
+  },
+  {
+   "length_scale": 1.0,
+   "noise_scale": 0.5,
+   "noise_w": 0.8,
+   "utmos": 3.738,
+   "utmos_std": 0.289,
+   "audio_s": 199.4,
+   "wer": 0.0859,
+   "cer": 0.0231
+  },
+  {
+   "length_scale": 1.0,
+   "noise_scale": 0.333,
+   "noise_w": 0.8,
+   "utmos": 3.747,
+   "utmos_std": 0.317,
+   "audio_s": 199.3,
+   "wer": 0.0859,
+   "cer": 0.0243
+  }
+ ]
+}

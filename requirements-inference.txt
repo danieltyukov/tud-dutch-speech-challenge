@@ -1,0 +1,5 @@
+# All that inference needs. Checked in an empty Python 3.12 environment on Linux x86-64
+# (see INFERENCE.md): piper-tts brings onnxruntime and numpy.
+piper-tts==1.8.0
+onnxruntime==1.32.0
+numpy==2.5.5

@@ -1,0 +1,26 @@
+{
+ "nl_NL-rm4-v2-pad-warm-last-medium": {
+  "mean": 3.355,
+  "std": 0.345,
+  "n": 40,
+  "cml_mean": 3.43,
+  "cml_std": 0.344,
+  "cml_n": 100
+ },
+ "nl_NL-rm4-496-pad-plain-epoch_1779_val_mos_3.5289-medium": {
+  "mean": 3.436,
+  "std": 0.285,
+  "n": 40,
+  "cml_mean": 3.494,
+  "cml_std": 0.273,
+  "cml_n": 100
+ },
+ "nl_NL-rm4-496-pad-plain-last-medium": {
+  "mean": 3.448,
+  "std": 0.31,
+  "n": 40,
+  "cml_mean": 3.449,
+  "cml_std": 0.278,
+  "cml_n": 100
+ }
+}

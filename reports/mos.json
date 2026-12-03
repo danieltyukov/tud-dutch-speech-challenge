@@ -1,0 +1,82 @@
+{
+ "reference (human, CML-TTS test)": {
+  "mean": 3.004,
+  "std": 0.416,
+  "n": 40
+ },
+ "nl_BE-nathalie-medium": {
+  "mean": 3.615,
+  "std": 0.244,
+  "n": 40
+ },
+ "nl_BE-rdh-medium": {
+  "mean": 3.267,
+  "std": 0.302,
+  "n": 40
+ },
+ "nl_NL-alex-medium": {
+  "mean": 3.686,
+  "std": 0.218,
+  "n": 40
+ },
+ "nl_NL-mls-medium": {
+  "mean": 2.627,
+  "std": 0.344,
+  "n": 40
+ },
+ "nl_NL-pim-medium": {
+  "mean": 3.622,
+  "std": 0.255,
+  "n": 40
+ },
+ "nl_NL-pim_original_sep2026-medium": {
+  "mean": 3.681,
+  "std": 0.335,
+  "n": 40
+ },
+ "nl_NL-ronnie-medium": {
+  "mean": 3.312,
+  "std": 0.265,
+  "n": 40
+ },
+ "nl_NL-s1724-mrd-epoch_151_val_mos_3.2301-medium": {
+  "mean": 3.175,
+  "std": 0.268,
+  "n": 40
+ },
+ "nl_NL-s1724-mrd-gvar-epoch_311_val_mos_3.3384-medium": {
+  "mean": 3.249,
+  "std": 0.301,
+  "n": 40
+ },
+ "nl_NL-s1724-mrd-gvar-last-medium": {
+  "mean": 3.177,
+  "std": 0.305,
+  "n": 40
+ },
+ "nl_NL-s1724-mrd-last-medium": {
+  "mean": 3.135,
+  "std": 0.293,
+  "n": 40
+ },
+ "nl_NL-s1724-plain-epoch_5403_val_mos_3.2002-medium": {
+  "mean": 3.252,
+  "std": 0.266,
+  "n": 40
+ },
+ "nl_NL-s1724-plain-last-medium": {
+  "mean": 3.212,
+  "std": 0.304,
+  "n": 40
+ },
+ "nl_NL-s2450-mrd-epoch_151_val_mos_3.1509-medium": {
+  "mean": 2.893,
+  "std": 0.222,
+  "n": 40
+ },
+ "nl_NL-s2450-mrd-last-medium": {
+  "mean": 2.695,
+  "std": 0.244,
+  "n": 40
+ }
+}

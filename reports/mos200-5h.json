@@ -1,0 +1,10 @@
+{
+ "nl_NL-r496-v2-pad-plain-last-medium": {
+  "mean": 3.47,
+  "std": 0.283,
+  "n": 40,
+  "cml_mean": 3.455,
+  "cml_std": 0.3,
+  "cml_n": 200
+ }
+}

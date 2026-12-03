@@ -1,0 +1,14 @@
+{
+ "reports/wer200/nl_NL-s496-base-plain-last-medium": {
+  "n": 200,
+  "dnsmos_p808": 3.475,
+  "dnsmos_sig": 3.535,
+  "dnsmos_bak": 3.711,
+  "dnsmos_ovrl": 3.096,
+  "nisqa_mos": 3.62,
+  "nisqa_noisiness": 1.55,
+  "nisqa_discontinuity": 4.513,
+  "nisqa_coloration": 4.296,
+  "nisqa_loudness": 3.889
+ }
+}

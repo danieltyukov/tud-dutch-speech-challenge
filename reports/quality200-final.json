@@ -1,0 +1,14 @@
+{
+ "reports/wer200/nl_NL-cml496-medium": {
+  "n": 200,
+  "dnsmos_p808": 3.877,
+  "dnsmos_sig": 3.548,
+  "dnsmos_bak": 4.146,
+  "dnsmos_ovrl": 3.315,
+  "nisqa_mos": 4.281,
+  "nisqa_noisiness": 4.002,
+  "nisqa_discontinuity": 4.269,
+  "nisqa_coloration": 4.194,
+  "nisqa_loudness": 4.176
+ }
+}

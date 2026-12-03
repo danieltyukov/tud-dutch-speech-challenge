@@ -1,0 +1,89 @@
+--- a/src/piper/train/vits/lightning.py
++++ b/src/piper/train/vits/lightning.py
+@@ -94,6 +94,16 @@
+         # when fine-tuning with use_mrd=true, since --ckpt_path does a strict
+         # load that fails on the extra MRD keys. Starts a fresh optimizer.
+         warmstart_ckpt: Optional[str] = None,
++        # Decoder swap: copy only the waveform decoder (model_g.dec) from a
++        # checkpoint, after the warm starts above. A voice keeps its text
++        # encoder, duration predictor, flow and posterior encoder and gets the
++        # decoder of another model, e.g. the larger decoder of a "high"
++        # checkpoint under the weights of a "medium" voice.
++        decoder_warmstart_ckpt: Optional[str] = None,
++        # Train only the decoder and the discriminators; the rest of the
++        # generator is frozen, so the latent space stays where it is while a
++        # swapped decoder learns to read it. Leave off for joint fine-tuning.
++        train_decoder_only: bool = False,
+         # Optional no-reference MOS predictor for validation audio. Set to None
+         # (or "none") to disable. Logged as "val_mos" -- a perceptual-quality
+         # signal that can be monitored for early stopping (mode="max").
+@@ -143,6 +153,7 @@
+         # Only the text/phoneme agnostic portions are loaded.
+         self._vocoder_warmstart_ckpt = vocoder_warmstart_ckpt
+         self._warmstart_ckpt = warmstart_ckpt
++        self._decoder_warmstart_ckpt = decoder_warmstart_ckpt
+ 
+         # Set up models
+         self.model_g = SynthesizerTrn(
+@@ -495,6 +506,49 @@
+             skipped,
+         )
+ 
++    def _warmstart_decoder_from_ckpt(self, ckpt_path: str):
++        """Copy the matching-shape parameters of model_g.dec from a checkpoint."""
++        ckpt = torch.load(ckpt_path, map_location=self.device, weights_only=False)
++        old_sd = ckpt["state_dict"]
++        new_sd = self.state_dict()
++
++        copied, skipped = 0, 0
++        for k, v in old_sd.items():
++            if not k.startswith("model_g.dec."):
++                continue
++            if (k in new_sd) and (new_sd[k].shape == v.shape):
++                new_sd[k] = v
++                copied += 1
++            else:
++                skipped += 1
++
++        self.load_state_dict(new_sd, strict=False)
++        _LOGGER.info(
++            "[warmstart] Copied %s decoder parameters from %s (%s skipped)",
++            copied,
++            ckpt_path,
++            skipped,
++        )
++        return copied, skipped
++
++    def _freeze_all_but_decoder(self):
++        """Stop the gradients of every generator parameter outside model_g.dec."""
++        frozen, trainable = 0, 0
++        for name, param in self.model_g.named_parameters():
++            if name.startswith("dec."):
++                param.requires_grad_(True)
++                trainable += 1
++            else:
++                param.requires_grad_(False)
++                frozen += 1
++        _LOGGER.info(
++            "[decoder only] %s generator parameters frozen, %s decoder parameters "
++            "trainable",
++            frozen,
++            trainable,
++        )
++        return frozen, trainable
++
+     def on_fit_start(self):
+         # Called once at the start of fit()
+         if self._vocoder_warmstart_ckpt is not None:
+@@ -505,3 +559,11 @@
+         if self._warmstart_ckpt is not None:
+             self._warmstart_from_ckpt(self._warmstart_ckpt)
+             self._warmstart_ckpt = None
++
++        if self._decoder_warmstart_ckpt is not None:
++            # Last, so that no decoder weight of the other checkpoints survives
++            self._warmstart_decoder_from_ckpt(self._decoder_warmstart_ckpt)
++            self._decoder_warmstart_ckpt = None
++
++        if self.hparams.train_decoder_only:
++            self._freeze_all_but_decoder()

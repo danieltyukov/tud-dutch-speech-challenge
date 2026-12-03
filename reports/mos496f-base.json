@@ -1,0 +1,18 @@
+{
+ "nl_NL-s496-base-plain-epoch_7939_val_mos_3.0843-medium": {
+  "mean": 3.155,
+  "std": 0.297,
+  "n": 40,
+  "cml_mean": 3.186,
+  "cml_std": 0.266,
+  "cml_n": 100
+ },
+ "nl_NL-s496-base-plain-last-medium": {
+  "mean": 3.099,
+  "std": 0.244,
+  "n": 40,
+  "cml_mean": 3.095,
+  "cml_std": 0.264,
+  "cml_n": 100
+ }
+}

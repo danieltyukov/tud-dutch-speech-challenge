@@ -1,0 +1,93 @@
+--- a/src/piper/train/__main__.py
++++ b/src/piper/train/__main__.py
+@@ -1,7 +1,7 @@
+ import logging
+ 
+ import torch
+-from lightning.pytorch.callbacks import ModelCheckpoint
++from lightning.pytorch.callbacks import ModelCheckpoint as _LightningModelCheckpoint
+ from lightning.pytorch.cli import LightningCLI
+ 
+ from .vits.dataset import VitsDataModule
+@@ -9,6 +9,33 @@
+ 
+ _LOGGER = logging.getLogger(__package__)
+ 
++
++class ModelCheckpoint(_LightningModelCheckpoint):
++    """Lightning's ModelCheckpoint, with last.ckpt rewritten after every validation.
++
++    Lightning 2.6 rewrites last.ckpt only in a validation round in which the same
++    callback also saved a top-k checkpoint. Once val_mel no longer reaches the top
++    five, last.ckpt stays hours behind the run and a resumed run repeats that time.
++    The class keeps Lightning's name so that the callback state stored in existing
++    checkpoints is still found on a resume.
++    """
++
++    def _refresh_last(self, trainer):
++        # nothing to do when this callback has already saved at this step
++        if self.save_last and not self._should_skip_saving_checkpoint(trainer):
++            self._save_last_checkpoint(trainer, self._monitor_candidates(trainer))
++
++    def on_validation_end(self, trainer, pl_module):
++        super().on_validation_end(trainer, pl_module)
++        if not self._should_save_on_train_epoch_end(trainer):
++            self._refresh_last(trainer)
++
++    def on_train_epoch_end(self, trainer, pl_module):
++        super().on_train_epoch_end(trainer, pl_module)
++        if self._should_save_on_train_epoch_end(trainer):
++            self._refresh_last(trainer)
++
++
+ # Checkpoint-selection signal. The raw mel L1 ("val_mel") tracks reconstruction
+ # fidelity and trends down as the model improves, so it is a reasonable key for
+ # keeping the best checkpoints. It is NOT, however, used to stop training: mel
+@@ -56,6 +83,14 @@
+         parser.link_arguments("model.win_length", "data.win_length")
+         parser.link_arguments("model.segment_size", "data.segment_size")
+ 
++    def _parse_ckpt_path(self) -> None:
++        # Lightning 2.6 reads the hyperparameters stored in the --ckpt_path
++        # checkpoint at this point and lets them override the command line. A
++        # resumed run then gets back the warm-start paths of its first start, and
++        # an option such as train_decoder_only cannot be changed on a resume. The
++        # command line alone defines the model, as before 2.6.
++        return
++
+ 
+ def main():
+     logging.basicConfig(level=logging.INFO)
+--- a/src/piper/train/vits/lightning.py
++++ b/src/piper/train/vits/lightning.py
+@@ -551,6 +551,30 @@
+ 
+     def on_fit_start(self):
+         # Called once at the start of fit()
++        # self._trainer rather than self.trainer, which raises without a trainer
++        resumed = getattr(getattr(self, "_trainer", None), "ckpt_path", None)
++        if resumed is not None:
++            # The weights of the --ckpt_path checkpoint are already loaded here. A
++            # warm start would copy the starting weights over that progress.
++            asked = [
++                name
++                for name, path in (
++                    ("vocoder_warmstart_ckpt", self._vocoder_warmstart_ckpt),
++                    ("warmstart_ckpt", self._warmstart_ckpt),
++                    ("decoder_warmstart_ckpt", self._decoder_warmstart_ckpt),
++                )
++                if path is not None
++            ]
++            if asked:
++                _LOGGER.warning(
++                    "[warmstart] %s not applied: the run resumes from %s",
++                    ", ".join(asked),
++                    resumed,
++                )
++            self._vocoder_warmstart_ckpt = None
++            self._warmstart_ckpt = None
++            self._decoder_warmstart_ckpt = None
++
+         if self._vocoder_warmstart_ckpt is not None:
+             # Make sure we're on the correct device
+             self._warmstart_vocoder_from_ckpt(self._vocoder_warmstart_ckpt)

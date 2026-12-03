@@ -1,0 +1,72 @@
+{
+ "reference": {
+  "wer": 0.0747,
+  "cer": 0.0252
+ },
+ "nl_BE-nathalie-medium": {
+  "wer": 0.1161,
+  "cer": 0.03
+ },
+ "nl_BE-rdh-medium": {
+  "wer": 0.1383,
+  "cer": 0.0454
+ },
+ "nl_NL-alex-medium": {
+  "wer": 0.1415,
+  "cer": 0.0486
+ },
+ "nl_NL-mls-medium": {
+  "wer": 0.2878,
+  "cer": 0.159
+ },
+ "nl_NL-pim-medium": {
+  "wer": 0.0779,
+  "cer": 0.0187
+ },
+ "nl_NL-pim_original_sep2026-medium": {
+  "wer": 0.0922,
+  "cer": 0.0202
+ },
+ "nl_NL-ronnie-medium": {
+  "wer": 0.089,
+  "cer": 0.03
+ },
+ "nl_NL-s1724-mrd-epoch_151_val_mos_3.2301-medium": {
+  "wer": 0.1208,
+  "cer": 0.0451
+ },
+ "nl_NL-s1724-mrd-gvar-epoch_311_val_mos_3.3384-medium": {
+  "wer": 0.0811,
+  "cer": 0.0335
+ },
+ "nl_NL-s1724-mrd-gvar-last-medium": {
+  "wer": 0.097,
+  "cer": 0.0383
+ },
+ "nl_NL-s1724-mrd-last-medium": {
+  "wer": 0.1335,
+  "cer": 0.0421
+ },
+ "nl_NL-s1724-plain-epoch_5403_val_mos_3.2002-medium": {
+  "wer": 0.1065,
+  "cer": 0.0353
+ },
+ "nl_NL-s1724-plain-last-medium": {
+  "wer": 0.1161,
+  "cer": 0.0418
+ },
+ "nl_NL-s2450-mrd-epoch_151_val_mos_3.1509-medium": {
+  "wer": 0.1145,
+  "cer": 0.0365
+ },
+ "nl_NL-s2450-mrd-last-medium": {
+  "wer": 0.1145,
+  "cer": 0.0386
+ },
+ "_meta": {
+  "n": 40,
+  "split": "test",
+  "seed": 0,
+  "whisper": "large-v3-turbo"
+ }
+}

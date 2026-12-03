@@ -1,0 +1,31 @@
+{
+ "reference (human, CML-TTS test)": {
+  "mean": 3.28,
+  "std": 0.317,
+  "n": 100
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium-l1.0-n0.4": {
+  "mean": 3.531,
+  "std": 0.256,
+  "n": 40,
+  "cml_mean": 3.627,
+  "cml_std": 0.251,
+  "cml_n": 100
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium-l0.92-n0.4": {
+  "mean": 3.572,
+  "std": 0.262,
+  "n": 40,
+  "cml_mean": 3.606,
+  "cml_std": 0.236,
+  "cml_n": 100
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium-l0.85-n0.4": {
+  "mean": 3.589,
+  "std": 0.257,
+  "n": 40,
+  "cml_mean": 3.644,
+  "cml_std": 0.248,
+  "cml_n": 100
+ }
+}

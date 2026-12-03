@@ -1,0 +1,48 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+lightning_logs/
+cache/
+
+# large downloads, re-fetch with the scripts in scripts/ and the README
+data/cml-tts-nl/
+data/piper/
+voices/*.onnx
+checkpoints/**/*.ckpt
+third_party/piper1-gpl/.venv/
+third_party/piper1-gpl/build/
+third_party/piper1-gpl/**/*.so
+third_party/piper1-gpl/**/core.c
+third_party/piper1-gpl/_skbuild/
+
+# generated audio
+reports/**/*.wav
+runs/
+_skbuild/
+src/piper/espeakbridge.so
+src/piper/espeak-ng-data/
+
+# reference papers, re-fetch with the command in the README (arXiv licence)
+papers/*.pdf
+
+# curation outputs: generated on the server, large
+data/curation/
+
+# listening samples pulled from the server
+reports/samples/
+
+# listening comparisons: audio plus a generated page (scripts/listen_page.py)
+reports/listen/
+
+# listening pages of 22 Nov 2026 (generated, with audio)
+reports/listen2/
+reports/restore/listen/
+reports/restore/samples/
+release/
+reports/*.detail.json
+.venv-infer/
+reports/set496-*/*/
+reports/wer496*/*/
+reports/wer100s/*/
+reports/wer200/*/

@@ -1,0 +1,43 @@
+{
+ "reference": {
+  "wer": 0.0651,
+  "cer": 0.0135
+ },
+ "nl_NL-r496-3h-v2-pad-plain-epoch_8279_val_mos_3.7325-medium": {
+  "wer": 0.0934,
+  "cer": 0.0245
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium": {
+  "wer": 0.0792,
+  "cer": 0.0214
+ },
+ "nl_NL-r496-v2-pad-from1724-epoch_8419_val_mos_3.5432-medium": {
+  "wer": 0.1202,
+  "cer": 0.0281
+ },
+ "nl_NL-r496-v2-pad-from1724-last-medium": {
+  "wer": 0.1103,
+  "cer": 0.0266
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_5779_val_mos_3.4729-medium": {
+  "wer": 0.1033,
+  "cer": 0.0305
+ },
+ "nl_NL-rm4-v2-pad-warm-epoch_332_val_mos_3.7007-medium": {
+  "wer": 0.0919,
+  "cer": 0.0224
+ },
+ "nl_NL-rm4-v2-pad-warm-last-medium": {
+  "wer": 0.099,
+  "cer": 0.0253
+ },
+ "_meta": {
+  "n": 50,
+  "source": "data/eval/spk496-test",
+  "whisper": "large-v3-turbo"
+ },
+ "nl_NL-r496-v2-pad-plain-epoch_6099-medium": {
+  "wer": 0.0877,
+  "cer": 0.0216
+ }
+}

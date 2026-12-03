@@ -1,0 +1,71 @@
+{
+ "reference (human, CML-TTS test)": {
+  "mean": 3.041,
+  "std": 0.431,
+  "n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n0.667": {
+  "mean": 3.6,
+  "std": 0.185,
+  "n": 40,
+  "cml_mean": 3.531,
+  "cml_std": 0.218,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n0.4": {
+  "mean": 3.688,
+  "std": 0.192,
+  "n": 40,
+  "cml_mean": 3.67,
+  "cml_std": 0.196,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n0.85": {
+  "mean": 3.411,
+  "std": 0.195,
+  "n": 40,
+  "cml_mean": 3.441,
+  "cml_std": 0.222,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l1.0-n1.0": {
+  "mean": 3.291,
+  "std": 0.254,
+  "n": 40,
+  "cml_mean": 3.335,
+  "cml_std": 0.203,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.85-n0.667": {
+  "mean": 3.58,
+  "std": 0.209,
+  "n": 40,
+  "cml_mean": 3.569,
+  "cml_std": 0.2,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.85-n0.85": {
+  "mean": 3.457,
+  "std": 0.206,
+  "n": 40,
+  "cml_mean": 3.433,
+  "cml_std": 0.208,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.85-n0.85-w0.5": {
+  "mean": 3.533,
+  "std": 0.214,
+  "n": 40,
+  "cml_mean": 3.466,
+  "cml_std": 0.198,
+  "cml_n": 100
+ },
+ "nl_NL-r2450-8h-bal-pad-plain-last-medium-l0.75-n0.85": {
+  "mean": 3.443,
+  "std": 0.212,
+  "n": 40,
+  "cml_mean": 3.371,
+  "cml_std": 0.205,
+  "cml_n": 100
+ }
+}

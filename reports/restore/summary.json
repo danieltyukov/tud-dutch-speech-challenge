@@ -1,0 +1,58 @@
+{
+ "per_reader": [
+  {
+   "reader": 1666,
+   "clips": 3407,
+   "utmos": 3.18,
+   "utmos_restored": 3.34,
+   "noise_db": -54.12,
+   "noise_db_restored": -59.77,
+   "snr_db": 35.18,
+   "snr_db_restored": 46.25,
+   "hf_db": -11.08,
+   "hf_db_restored": -21.2,
+   "lead_s": 0.02,
+   "lead_s_restored": 0.11,
+   "utmos_gain_p10": -0.09,
+   "share_worse": 0.192,
+   "restored_at_3.5_or_more": 0.307,
+   "original_at_3.5_or_more": 0.157
+  },
+  {
+   "reader": 1724,
+   "clips": 15300,
+   "utmos": 3.07,
+   "utmos_restored": 3.25,
+   "noise_db": -66.74,
+   "noise_db_restored": -67.84,
+   "snr_db": 47.85,
+   "snr_db_restored": 53.45,
+   "hf_db": -25.91,
+   "hf_db_restored": -23.34,
+   "lead_s": 0.15,
+   "lead_s_restored": 0.18,
+   "utmos_gain_p10": -0.13,
+   "share_worse": 0.215,
+   "restored_at_3.5_or_more": 0.196,
+   "original_at_3.5_or_more": 0.098
+  },
+  {
+   "reader": 2450,
+   "clips": 55031,
+   "utmos": 2.7,
+   "utmos_restored": 3.29,
+   "noise_db": -66.25,
+   "noise_db_restored": -67.34,
+   "snr_db": 48.22,
+   "snr_db_restored": 53.91,
+   "hf_db": -24.09,
+   "hf_db_restored": -26.15,
+   "lead_s": 0.11,
+   "lead_s_restored": 0.16,
+   "utmos_gain_p10": 0.23,
+   "share_worse": 0.019,
+   "restored_at_3.5_or_more": 0.238,
+   "original_at_3.5_or_more": 0.01
+  }
+ ]
+}

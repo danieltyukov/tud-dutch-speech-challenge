@@ -1,0 +1,14 @@
+{
+ "reports/wer200/nl_NL-r496-v2-pad-plain-last-medium": {
+  "n": 200,
+  "dnsmos_p808": 3.856,
+  "dnsmos_sig": 3.569,
+  "dnsmos_bak": 4.16,
+  "dnsmos_ovrl": 3.342,
+  "nisqa_mos": 4.286,
+  "nisqa_noisiness": 3.969,
+  "nisqa_discontinuity": 4.253,
+  "nisqa_coloration": 4.175,
+  "nisqa_loudness": 4.123
+ }
+}

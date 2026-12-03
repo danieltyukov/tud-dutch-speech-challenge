@@ -1,0 +1,74 @@
+{
+ "data/curation/wav/1724": {
+  "n": 100,
+  "dnsmos_p808": 3.634,
+  "dnsmos_sig": 3.628,
+  "dnsmos_bak": 4.043,
+  "dnsmos_ovrl": 3.325,
+  "nisqa_mos": 4.237,
+  "nisqa_noisiness": 3.854,
+  "nisqa_discontinuity": 4.376,
+  "nisqa_coloration": 4.15,
+  "nisqa_loudness": 4.322
+ },
+ "data/curation/wav-sidon/1724": {
+  "n": 100,
+  "dnsmos_p808": 3.734,
+  "dnsmos_sig": 3.584,
+  "dnsmos_bak": 4.165,
+  "dnsmos_ovrl": 3.356,
+  "nisqa_mos": 4.845,
+  "nisqa_noisiness": 4.458,
+  "nisqa_discontinuity": 4.617,
+  "nisqa_coloration": 4.477,
+  "nisqa_loudness": 4.585
+ },
+ "data/curation/wav/1666": {
+  "n": 100,
+  "dnsmos_p808": 3.599,
+  "dnsmos_sig": 3.531,
+  "dnsmos_bak": 3.697,
+  "dnsmos_ovrl": 3.077,
+  "nisqa_mos": 4.089,
+  "nisqa_noisiness": 3.463,
+  "nisqa_discontinuity": 4.458,
+  "nisqa_coloration": 4.323,
+  "nisqa_loudness": 4.208
+ },
+ "data/curation/wav-sidon/1666": {
+  "n": 100,
+  "dnsmos_p808": 3.711,
+  "dnsmos_sig": 3.563,
+  "dnsmos_bak": 4.084,
+  "dnsmos_ovrl": 3.29,
+  "nisqa_mos": 4.79,
+  "nisqa_noisiness": 4.342,
+  "nisqa_discontinuity": 4.627,
+  "nisqa_coloration": 4.515,
+  "nisqa_loudness": 4.54
+ },
+ "data/curation/wav/2450": {
+  "n": 100,
+  "dnsmos_p808": 3.661,
+  "dnsmos_sig": 3.446,
+  "dnsmos_bak": 3.853,
+  "dnsmos_ovrl": 3.06,
+  "nisqa_mos": 3.928,
+  "nisqa_noisiness": 3.61,
+  "nisqa_discontinuity": 4.366,
+  "nisqa_coloration": 4.094,
+  "nisqa_loudness": 4.186
+ },
+ "data/curation/wav-sidon/2450": {
+  "n": 100,
+  "dnsmos_p808": 3.805,
+  "dnsmos_sig": 3.59,
+  "dnsmos_bak": 4.159,
+  "dnsmos_ovrl": 3.349,
+  "nisqa_mos": 4.833,
+  "nisqa_noisiness": 4.55,
+  "nisqa_discontinuity": 4.647,
+  "nisqa_coloration": 4.477,
+  "nisqa_loudness": 4.581
+ }
+}

@@ -1,0 +1,18 @@
+# Added to the training environment on quechua1 on 22 Nov 2026 for scripts/restore_audio.py
+# (Sidon needs the w2v-BERT feature extractor from transformers). Installing these changed
+# no package that requirements-train.lock.txt lists.
+#   uv pip install --python ~/venvs/piper/bin/python -r requirements-restore.txt
+annotated-doc==0.0.7
+annotated-types==0.8.0
+markdown-it-py==4.3.0
+mdurl==0.1.2
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+regex==2026.11.19
+rich==15.0.0
+safetensors==0.8.0
+shellingham==1.5.4
+transformers==5.24.0
+typer==0.29.2
+typing-inspection==0.4.5

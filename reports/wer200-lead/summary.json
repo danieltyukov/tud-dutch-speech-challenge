@@ -1,0 +1,17 @@
+{
+ "nl_NL-s1724-plain-last-medium": {
+  "wer": 0.1064,
+  "cer": 0.0373
+ },
+ "nl_NL-pim_original_sep2026-medium": {
+  "wer": 0.0765,
+  "cer": 0.0188
+ },
+ "_meta": {
+  "n": 200,
+  "split": "test",
+  "seed": 0,
+  "whisper": "large-v3-turbo",
+  "lead": 0.25
+ }
+}

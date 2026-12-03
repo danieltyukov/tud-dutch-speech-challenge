@@ -1,0 +1,110 @@
+{
+ "reports/wer496/reference": {
+  "n": 50,
+  "dnsmos_p808": 3.788,
+  "dnsmos_sig": 3.601,
+  "dnsmos_bak": 4.175,
+  "dnsmos_ovrl": 3.359,
+  "nisqa_mos": 4.632,
+  "nisqa_noisiness": 4.339,
+  "nisqa_discontinuity": 4.494,
+  "nisqa_coloration": 4.423,
+  "nisqa_loudness": 4.496
+ },
+ "reports/wer496/nl_NL-r496-3h-v2-pad-plain-epoch_8279_val_mos_3.7325-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.857,
+  "dnsmos_sig": 3.552,
+  "dnsmos_bak": 4.155,
+  "dnsmos_ovrl": 3.325,
+  "nisqa_mos": 4.196,
+  "nisqa_noisiness": 3.935,
+  "nisqa_discontinuity": 4.261,
+  "nisqa_coloration": 4.115,
+  "nisqa_loudness": 4.019
+ },
+ "reports/wer496/nl_NL-r496-3h-v2-pad-plain-last-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.869,
+  "dnsmos_sig": 3.548,
+  "dnsmos_bak": 4.156,
+  "dnsmos_ovrl": 3.323,
+  "nisqa_mos": 4.222,
+  "nisqa_noisiness": 3.949,
+  "nisqa_discontinuity": 4.196,
+  "nisqa_coloration": 4.154,
+  "nisqa_loudness": 4.15
+ },
+ "reports/wer496/nl_NL-r496-v2-pad-from1724-epoch_8419_val_mos_3.5432-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.834,
+  "dnsmos_sig": 3.558,
+  "dnsmos_bak": 4.145,
+  "dnsmos_ovrl": 3.328,
+  "nisqa_mos": 4.132,
+  "nisqa_noisiness": 3.866,
+  "nisqa_discontinuity": 4.15,
+  "nisqa_coloration": 4.102,
+  "nisqa_loudness": 4.039
+ },
+ "reports/wer496/nl_NL-r496-v2-pad-from1724-last-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.877,
+  "dnsmos_sig": 3.572,
+  "dnsmos_bak": 4.168,
+  "dnsmos_ovrl": 3.348,
+  "nisqa_mos": 4.235,
+  "nisqa_noisiness": 3.875,
+  "nisqa_discontinuity": 4.313,
+  "nisqa_coloration": 4.175,
+  "nisqa_loudness": 4.078
+ },
+ "reports/wer496/nl_NL-r496-v2-pad-plain-epoch_5779_val_mos_3.4729-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.889,
+  "dnsmos_sig": 3.593,
+  "dnsmos_bak": 4.169,
+  "dnsmos_ovrl": 3.372,
+  "nisqa_mos": 4.171,
+  "nisqa_noisiness": 3.888,
+  "nisqa_discontinuity": 4.16,
+  "nisqa_coloration": 4.108,
+  "nisqa_loudness": 4.072
+ },
+ "reports/wer496/nl_NL-r496-v2-pad-plain-last-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.869,
+  "dnsmos_sig": 3.584,
+  "dnsmos_bak": 4.175,
+  "dnsmos_ovrl": 3.363,
+  "nisqa_mos": 4.222,
+  "nisqa_noisiness": 3.937,
+  "nisqa_discontinuity": 4.2,
+  "nisqa_coloration": 4.104,
+  "nisqa_loudness": 4.089
+ },
+ "reports/wer496/nl_NL-rm4-v2-pad-warm-epoch_332_val_mos_3.7007-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.804,
+  "dnsmos_sig": 3.586,
+  "dnsmos_bak": 4.159,
+  "dnsmos_ovrl": 3.359,
+  "nisqa_mos": 4.029,
+  "nisqa_noisiness": 3.916,
+  "nisqa_discontinuity": 4.167,
+  "nisqa_coloration": 4.046,
+  "nisqa_loudness": 4.042
+ },
+ "reports/wer496/nl_NL-rm4-v2-pad-warm-last-medium": {
+  "n": 50,
+  "dnsmos_p808": 3.878,
+  "dnsmos_sig": 3.608,
+  "dnsmos_bak": 4.173,
+  "dnsmos_ovrl": 3.385,
+  "nisqa_mos": 4.457,
+  "nisqa_noisiness": 4.122,
+  "nisqa_discontinuity": 4.423,
+  "nisqa_coloration": 4.305,
+  "nisqa_loudness": 4.235
+ }
+}

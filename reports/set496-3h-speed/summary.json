@@ -1,0 +1,23 @@
+{
+ "reference": {
+  "wer": 0.0656,
+  "cer": 0.0128
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium-l1.0-n0.4": {
+  "wer": 0.0932,
+  "cer": 0.0245
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium-l0.92-n0.4": {
+  "wer": 0.0987,
+  "cer": 0.0251
+ },
+ "nl_NL-r496-3h-v2-pad-plain-last-medium-l0.85-n0.4": {
+  "wer": 0.1011,
+  "cer": 0.0255
+ },
+ "_meta": {
+  "n": 100,
+  "source": "data/eval/spk496-test",
+  "whisper": "large-v3-turbo"
+ }
+}

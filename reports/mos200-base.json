@@ -1,0 +1,10 @@
+{
+ "nl_NL-s496-base-plain-last-medium": {
+  "mean": 3.083,
+  "std": 0.276,
+  "n": 40,
+  "cml_mean": 3.037,
+  "cml_std": 0.257,
+  "cml_n": 200
+ }
+}

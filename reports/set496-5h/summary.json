@@ -1,0 +1,43 @@
+{
+ "reference": {
+  "wer": 0.0656,
+  "cer": 0.0128
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.0-n0.667": {
+  "wer": 0.1098,
+  "cer": 0.0272
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.0-n0.55": {
+  "wer": 0.1106,
+  "cer": 0.028
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.0-n0.4": {
+  "wer": 0.1106,
+  "cer": 0.0275
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.12-n0.667": {
+  "wer": 0.1019,
+  "cer": 0.0255
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.12-n0.55": {
+  "wer": 0.1043,
+  "cer": 0.0248
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.12-n0.4": {
+  "wer": 0.0979,
+  "cer": 0.0238
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.12-n0.4-w0.6": {
+  "wer": 0.1066,
+  "cer": 0.0239
+ },
+ "nl_NL-r496-v2-pad-plain-last-medium-l1.12-n0.4-w1.0": {
+  "wer": 0.1137,
+  "cer": 0.0297
+ },
+ "_meta": {
+  "n": 100,
+  "source": "data/eval/spk496-test",
+  "whisper": "large-v3-turbo"
+ }
+}
