@@ -6,7 +6,7 @@ Fixes to the scripts, the documentation and the website are welcome on `main`.
 
 - Words the voice gets wrong are useful to report, with the exact text
   (issue form "Pronunciation or audio problem").
-- The tests of the data pipeline run without a GPU: `python tests/test_textnorm_nl.py`,
+- The tests of the data pipeline run without a GPU (packages in `.github/workflows/ci.yml`): `python tests/test_textnorm_nl.py`,
   `python tests/test_edge_words.py` and `python tests/test_repair_text.py`. The other three
   need the training environment of [docs/reproduce.md](docs/reproduce.md).
 - The Python requirement files record the environments that were used. Please do not raise

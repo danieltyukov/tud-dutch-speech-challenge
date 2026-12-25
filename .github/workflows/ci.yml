@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --index-url https://download.pytorch.org/whl/cpu torch
-      - run: pip install jiwer librosa pandas pyarrow
+      - run: pip install jiwer librosa pandas pyarrow piper-tts==1.8.0
       - run: python -m compileall -q scripts tests
       - run: python tests/test_textnorm_nl.py
       - run: python tests/test_edge_words.py
