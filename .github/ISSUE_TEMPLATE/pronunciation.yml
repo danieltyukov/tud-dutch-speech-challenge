@@ -1,0 +1,23 @@
+name: Pronunciation or audio problem
+description: The voice says something wrong or a sentence sounds broken.
+labels: [voice]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Text
+      description: The exact text you gave to Piper.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Which word or moment, and what it should sound like.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Piper version and settings
+      placeholder: piper-tts 1.8.0, default settings

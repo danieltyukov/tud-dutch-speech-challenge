@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this voice, its training data or this code, please cite it, and cite CML-TTS for the recordings."
+type: software
+title: "Piper-496-Restored: restored audio and corrected texts for CML-TTS speaker 496"
+abstract: >-
+  An open Dutch text-to-speech voice for Piper, trained on 3 hours of restored recordings of
+  one LibriVox reader with corrected texts, with the full data pipeline. Entry for the Dutch
+  Speech Challenge 2027.
+authors:
+  - family-names: Tyukov
+    given-names: Daniel
+    affiliation: Delft University of Technology
+version: submission-2027-01
+date-released: 2026-12-25
+license: GPL-3.0-or-later
+repository-code: "https://github.com/danieltyukov/tud-dutch-speech-challenge"
+url: "https://danieltyukov.github.io/tud-dutch-speech-challenge/"
+keywords:
+  - text-to-speech
+  - Dutch
+  - Piper
+  - VITS
+  - CML-TTS
+  - speech restoration
+references:
+  - type: data
+    title: "CML-TTS: A Multilingual Dataset for Speech Synthesis in Low-Resource Languages"
+    authors:
+      - family-names: Oliveira
+        given-names: Frederico S.
+    year: 2023
+    license: CC-BY-4.0

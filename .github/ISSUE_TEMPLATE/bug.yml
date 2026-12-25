@@ -1,0 +1,16 @@
+name: Problem with the code
+description: A script, a job or the documentation does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected and the full error.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Python, operating system and commit
+      placeholder: Python 3.12 on Ubuntu 24.04, commit abc1234

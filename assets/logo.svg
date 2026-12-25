@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 64" width="372" height="64" role="img" aria-label="Piper-496-Restored">
+  <style>
+    .w { fill: #141414; font: 500 30px "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: -0.01em; }
+    @media (prefers-color-scheme: dark) { .w { fill: #F2F0EA; } }
+  </style>
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#C2410C"/><rect x="12" y="25.0" width="4.5" height="14" rx="2.25" fill="#FFFFFF"/><rect x="19" y="17.0" width="4.5" height="30" rx="2.25" fill="#FFFFFF"/><rect x="26" y="22.0" width="4.5" height="20" rx="2.25" fill="#FFFFFF"/><rect x="33" y="13.0" width="4.5" height="38" rx="2.25" fill="#FFFFFF"/><rect x="40" y="20.0" width="4.5" height="24" rx="2.25" fill="#FFFFFF"/><rect x="47" y="26.0" width="4.5" height="12" rx="2.25" fill="#FFFFFF"/>
+  <text class="w" x="82" y="42">Piper-496-Restored</text>
+</svg>

@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # The Python requirement files record the environments the voice was trained, scored and
+  # released with, so only the workflows are kept up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - '*'

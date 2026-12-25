@@ -33,9 +33,9 @@ of speaker 496, fine-tuned from the public \texttt{nl\_NL-pim} medium checkpoint
 
 \section{Data preparation}
 \begin{enumerate}
-\item \textbf{Restoration.} Her noise floor lies 25 dB below the speech; for the readers
-  with the most hours in the corpus it is 48 dB. Every clip was restored with Sidon v0.1, a
-  public pretrained restoration model, which brings her floor to 48 dB.
+\item \textbf{Restoration.} Her median noise floor lies 27 dB below the speech; for the readers
+  with the most hours in the corpus it is about 48 dB. Every clip was restored with Sidon v0.1, a
+  public pretrained restoration model, which brings her floor to 47 dB.
 \item \textbf{Text repair.} Her corpus texts often start or end a few words away from the
   cut in the audio: the similarity score of the corpus accepts 4.4 of 9.4 hours at 0.9.
   The book text was aligned word by word with a Whisper transcript, heard words that were

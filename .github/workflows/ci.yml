@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Data pipeline tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - run: pip install jiwer librosa pandas pyarrow
+      - run: python -m compileall -q scripts tests
+      - run: python tests/test_textnorm_nl.py
+      - run: python tests/test_edge_words.py
+      - run: python tests/test_repair_text.py
+
+  patches:
+    name: Patches apply to Piper
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Apply in the documented order
+        run: |
+          for name in mel-gvar decoder-swap resume; do
+            git -C third_party/piper1-gpl apply --verbose "../../patches/piper-$name.patch"
+          done
+
+  voice:
+    name: Released voice speaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-inference.txt
+      - name: Download the voice
+        run: |
+          for f in nl_NL-cml496-medium.onnx nl_NL-cml496-medium.onnx.json; do
+            curl -fsSL --retry 3 -O "https://huggingface.co/danieltyukov/piper-nl-cml496/resolve/main/$f"
+          done
+      - name: Synthesise the first three test sentences
+        run: |
+          head -n 3 data/test_sentences_nl.txt > texts.txt
+          python scripts/synthesize.py texts.txt --voice nl_NL-cml496-medium.onnx --out audio --threads 1 --zip
+          test "$(ls audio/*.wav | wc -l)" -eq 3

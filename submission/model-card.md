@@ -17,6 +17,8 @@ A Dutch text-to-speech voice for [Piper](https://github.com/OHF-Voice/piper1-gpl
 for the Dutch Speech Challenge 2027. It speaks with the voice of speaker 496 of the Dutch
 part of CML-TTS, a female LibriVox reader, and runs on a CPU with stock Piper.
 
+Samples: https://danieltyukov.github.io/tud-dutch-speech-challenge/
+
 ## Files
 
 | File | Content |
@@ -50,9 +52,9 @@ The voice was trained on recordings of speaker 496 from the train split of CML-T
 and on nothing else. She has 3,589 utterances there, about 9.4 hours, most of them from
 Hildebrand's "Camera Obscura" (1839). The data was prepared in five steps.
 
-1. **Restoration.** Her recordings are noisy: the noise floor lies 25 dB below the speech.
-   Every clip was restored with [Sidon](https://github.com/sarulab-speech/Sidon) v0.1, a
-   public pretrained speech restoration model. After it the floor lies 48 dB below the
+1. **Restoration.** Her recordings are noisy: the median noise floor lies 27 dB below the
+   speech. Every clip was restored with [Sidon](https://github.com/sarulab-speech/Sidon) v0.1, a
+   public pretrained speech restoration model. After it the floor lies 47 dB below the
    speech.
 2. **Text repair.** In many clips the corpus text starts or ends a few words away from
    where the audio was cut. By the similarity score in the corpus metadata only 4.4 of

@@ -17,7 +17,8 @@ The training data of the voice https://huggingface.co/danieltyukov/piper-nl-cml4
 2027. It holds recordings of one reader, speaker 496 of the Dutch part of CML-TTS, after
 speech restoration, with texts that were corrected to say what each clip says. Nothing
 here comes from outside CML-TTS: it is a cleaned selection of the core dataset, published
-so that the voice can be reproduced.
+so that the voice can be reproduced. Clips before and after can be heard at
+https://danieltyukov.github.io/tud-dutch-speech-challenge/.
 
 ## Content
 
@@ -34,10 +35,10 @@ Uncompressed, the clips are 476 MB of 16-bit audio. One speaker. No synthetic sp
 1. **Source.** The 3,589 utterances of speaker 496 in the train split of CML-TTS Dutch,
    about 9.4 hours. She is a female LibriVox reader; most of the material is Hildebrand's
    "Camera Obscura" (1839), the rest fairy tales.
-2. **Restoration.** The recordings have a noise floor 25 dB below the speech. Every clip
+2. **Restoration.** The recordings have a noise floor 27 dB below the speech (median). Every clip
    was processed with [Sidon](https://github.com/sarulab-speech/Sidon) v0.1, a public
    pretrained speech restoration model, and resampled to 22,050 Hz at its original length
-   and speech level. The floor then lies 48 dB below the speech.
+   and speech level. The floor then lies 47 dB below the speech.
 3. **Corrected texts.** The corpus text of a clip is a stretch of the book that an aligner
    matched to the audio, and for this reader it often starts or ends a few words away
    from the audio. The book text was aligned word by word with a Whisper large-v3-turbo
@@ -67,6 +68,10 @@ did not fit at all) or `dropped`.
 - The audio was restored by a neural model. It is not the original recording, and traces
   of the processing can be audible.
 - The texts were checked by two speech recognisers, not by a person. Some errors remain.
+- 503 of the 3,454 original clips are quieter recordings with a constant offset in the
+  waveform. The columns `speech_db`, `noise_db` and `snr_db` in `clips.csv.gz` include
+  that offset, so for these clips (`snr_db` below 3) they do not describe the noise. The
+  restored clips have no offset, and the columns were not used to select clips.
 - The language is nineteenth-century Dutch, with words and forms that are no longer in
   use.
 

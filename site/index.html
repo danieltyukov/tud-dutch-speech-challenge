@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piper-496-Restored: a Dutch voice for Piper</title>
+  <meta name="description" content="An open Dutch text-to-speech voice that runs on a CPU with stock Piper, trained on 3 hours of restored LibriVox recordings with corrected texts. Entry for the Dutch Speech Challenge 2027.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://danieltyukov.github.io/tud-dutch-speech-challenge/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Piper-496-Restored">
+  <meta property="og:title" content="Piper-496-Restored: a Dutch voice for Piper">
+  <meta property="og:description" content="An open Dutch text-to-speech voice that runs on a CPU with stock Piper, trained on 3 hours of restored recordings with corrected texts.">
+  <meta property="og:url" content="https://danieltyukov.github.io/tud-dutch-speech-challenge/">
+  <meta property="og:image" content="https://danieltyukov.github.io/tud-dutch-speech-challenge/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The level of a noisy recording next to the same recording after restoration, with the line: a clean Dutch voice, from noisy recordings.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="favicon.svg" alt=""> Piper-496-Restored</a>
+      <nav class="links" aria-label="Project">
+        <a href="https://github.com/danieltyukov/tud-dutch-speech-challenge">GitHub</a>
+        <a href="https://huggingface.co/danieltyukov/piper-nl-cml496">Voice</a>
+        <a href="https://huggingface.co/datasets/danieltyukov/cml-tts-nl-496-restored">Data</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1>A clean Dutch voice, <em>from noisy recordings.</em></h1>
+        <p class="lead">Piper-496-Restored is an open Dutch text-to-speech voice. It runs offline on a CPU with stock Piper. It learned from one LibriVox volunteer whose recordings are noisy and whose texts often did not match the audio, so both were repaired before training.</p>
+        <p class="note">Entry for the Dutch Speech Challenge 2027 of Stichting Open Spraaktechnologie.</p>
+      </div>
+
+      <section aria-labelledby="listen-h">
+        <h2 class="eyebrow" id="listen-h">Listen</h2>
+        <p>The first six of 40 test sentences, in their original order and not selected. They come straight from the released voice with its stored settings.</p>
+        <div id="voice"></div>
+      </section>
+
+      <section aria-labelledby="before-h">
+        <h2 class="eyebrow" id="before-h">Before and after</h2>
+        <p>Three training clips, picked to show what was wrong. Bar height is the level in decibels, so noise between the words shows up as a raised floor. Words in <ins>orange</ins> are what she read, where the corpus text lacked them or spelled them the old way.</p>
+        <div id="restored"></div>
+      </section>
+
+      <section aria-labelledby="how-h">
+        <h2 class="eyebrow" id="how-h">How it was made</h2>
+        <ol class="steps">
+          <li><b>Restore the audio</b><span>The noise in her 9.4 hours of recordings lies 27 dB below the speech. Sidon, a public restoration model, brings it down to 47 dB.</span></li>
+          <li><b>Correct the texts</b><span>The book text was aligned with what a speech recogniser heard. Missing words were added, unread words removed, and a second recogniser had to agree. That gives 6.8 hours of matching audio and text, where the corpus score accepts 4.4.</span></li>
+          <li><b>Keep the best three hours</b><span>1,151 clips, ranked by predicted naturalness, with 0.3 seconds of silence added at both ends so that the voice does not swallow the first word.</span></li>
+          <li><b>Train with the standard recipe</b><span>Piper's own fine-tune from the public nl_NL-pim checkpoint, 22.6 hours on one GPU. The model and the recipe are unchanged.</span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results-h">
+        <h2 class="eyebrow" id="results-h">What the repair changed</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">200 sentences from other books</th><th scope="col">Same recipe, original clips</th><th scope="col">This voice</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Phoneme errors</th><td>8.2%</td><td><b>5.2%</b></td></tr>
+              <tr><th scope="row">Word errors</th><td>10.5%</td><td><b>9.3%</b></td></tr>
+              <tr><th scope="row">Predicted naturalness (UTMOS, 1 to 5)</th><td>3.04</td><td><b>3.53</b></td></tr>
+              <tr><th scope="row">Predicted audio quality (NISQA, 1 to 5)</th><td>3.62</td><td><b>4.28</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These are automatic measures. They do not replace a listening test. The <a href="https://huggingface.co/danieltyukov/piper-nl-cml496/resolve/main/report.pdf">one-page report</a> has the full comparison, what did not help, and the limits of the voice.</p>
+      </section>
+
+      <section aria-labelledby="use-h">
+        <h2 class="eyebrow" id="use-h">Use it</h2>
+        <div class="code"><pre><code>pip install piper-tts==1.8.0
+hf=https://huggingface.co/danieltyukov/piper-nl-cml496/resolve/main
+curl -LO $hf/nl_NL-cml496-medium.onnx
+curl -LO $hf/nl_NL-cml496-medium.onnx.json
+echo "Goedemorgen!" | python -m piper -m nl_NL-cml496-medium.onnx -f out.wav</code></pre><button class="copy" type="button">Copy</button></div>
+        <p>One CPU thread produces speech about twelve times faster than it plays. <a href="https://huggingface.co/danieltyukov/piper-nl-cml496/blob/main/INFERENCE.md">INFERENCE.md</a> covers whole text files, and the <a href="https://github.com/danieltyukov/tud-dutch-speech-challenge">repository</a> has every step from the corpus to the voice.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Voice and clips CC BY 4.0, code GPL-3.0</span>
+      <span>Recordings: <a href="https://librivox.org">LibriVox</a> through <a href="https://huggingface.co/datasets/ylacombe/cml-tts">CML-TTS</a></span>
+      <span>Made by <a href="https://danieltyukov.com/">Daniel Tyukov</a>, TU Delft</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
